@@ -1,0 +1,14 @@
+[DEFAULT]
+ignoreip = 127.0.0.1/8
+bantime  = 600
+findtime = 600
+maxretry = 3
+backend = auto
+destemail = root@localhost
+sender = fail2ban@localhost
+mta = sendmail
+
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/auth.log

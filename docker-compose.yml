@@ -1,0 +1,67 @@
+services:
+
+  web:
+    build: ./web
+    container_name: web_vulnerable
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    build: ./db
+    container_name: mariadb_vulnerable
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE}"
+      MYSQL_USER: "${MYSQL_USER}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    restart: unless-stopped
+
+  ftp:
+    image: fauria/vsftpd
+    container_name: ftp_vulnerable
+    environment:
+      - FTP_USER=${FTP_USER}
+      - FTP_PASS=${FTP_PASS}
+      - PASV_ADDRESS=${PUBLIC_IP}
+      - PASV_MIN_PORT=${FTP_PASV_MIN}
+      - PASV_MAX_PORT=${FTP_PASV_MAX}
+    ports:
+      - "21:21"
+      - "${FTP_PASV_MIN}-${FTP_PASV_MAX}:${FTP_PASV_MIN}-${FTP_PASV_MAX}"
+    volumes:
+      - ./web:/home/${FTP_USER}
+    restart: unless-stopped
+
+  samba:
+    image: dperson/samba
+    container_name: samba_vulnerable
+    command: >
+      -u "${SAMBA_ADMIN_USER};${SAMBA_ADMIN_PASS}"
+      -s "public;/share;yes;no;yes"
+    ports:
+      - "139:139"
+      - "445:445"
+    volumes:
+      - ./samba:/share
+    restart: unless-stopped
+
+  fail2ban:
+    image: crazymax/fail2ban:latest
+    container_name: fail2ban_inst1
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - /var/log:/var/log:ro
+      - ./fail2ban:/data
+    restart: unless-stopped
+
+volumes:
+  dbdata:

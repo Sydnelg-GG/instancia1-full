@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecuraTech - Consultoría de Seguridad Informática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo svg {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .servicio-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #2a5298;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .servicio-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .servicio-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30,60,114,0.3);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .testimonios {
+            background: #f8f9fa;
+        }
+
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonio-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .testimonio-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: #2a5298;
+            opacity: 0.2;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        #searchResults {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="8" fill="#ff6b6b"/>
+                    <path d="M20 10L12 18L14 20L20 14L26 20L28 18L20 10Z" fill="white"/>
+                    <rect x="18" y="22" width="4" height="8" fill="white"/>
+                </svg>
+                SecuraTech
+            </div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Protegemos tu Infraestructura Digital</h1>
+        <p>Consultoría especializada en seguridad informática, pentesting y análisis de vulnerabilidades</p>
+        <a href="#contacto" class="cta-button">Solicitar Presupuesto</a>
+    </section>
+
+    <section id="servicios">
+        <h2>Nuestros Servicios</h2>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <div class="servicio-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="white">
+                        <path d="M15 2L2 10V16C2 22 7 27 15 28C23 27 28 22 28 16V10L15 2Z"/>
+                    </svg>
+                </div>
+                <h3>Pentesting y Red Team</h3>
+                <p>Evaluaciones exhaustivas de seguridad mediante técnicas avanzadas de hacking ético. Identificamos vulnerabilidades antes que los atacantes.</p>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="white">
+                        <circle cx="15" cy="15" r="12"/>
+                        <path d="M15 8V17L20 20" stroke="#764ba2" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Análisis de Vulnerabilidades</h3>
+                <p>Escaneos profundos de infraestructura para detectar debilidades en sistemas, aplicaciones y redes empresariales.</p>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="white">
+                        <rect x="5" y="8" width="20" height="16" rx="2"/>
+                        <path d="M5 12H25" stroke="#764ba2" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Consultoría CISO</h3>
+                <p>Asesoramiento estratégico en ciberseguridad. Implementamos políticas y procedimientos de seguridad efectivos.</p>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="white">
+                        <rect x="8" y="5" width="14" height="20" rx="2"/>
+                        <circle cx="15" cy="20" r="2"/>
+                    </svg>
+                </div>
+                <h3>Seguridad en Aplicaciones</h3>
+                <p>Revisión de código y arquitectura de aplicaciones web y móviles. Protección contra OWASP Top 10 y amenazas emergentes.</p>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="white">
+                        <path d="M15 5L25 12V22L15 28L5 22V12L15 5Z"/>
+                    </svg>
+                </div>
+                <h3>Respuesta a Incidentes</h3>
+                <p>Gestión profesional de brechas de seguridad. Análisis forense, contención de amenazas y recuperación de sistemas.</p>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="white">
+                        <circle cx="15" cy="10" r="5"/>
+                        <path d="M7 25C7 20 10 17 15 17C20 17 23 20 23 25"/>
+                    </svg>
+                </div>
+                <h3>Formación y Concienciación</h3>
+                <p>Programas de capacitación para equipos técnicos y usuarios finales. Cultura de seguridad empresarial.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="about">
+        <h2>¿Quiénes Somos?</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Expertos en Ciberseguridad con +15 años de experiencia</h3>
+                <p>SecuraTech es una consultora especializada en seguridad informática fundada por profesionales certificados en OSCP, CEH, CISSP y otras credenciales internacionales.</p>
+                <p>Trabajamos con empresas de todos los tamaños, desde startups hasta corporaciones Fortune 500, protegiendo activos críticos y garantizando la continuidad del negocio.</p>
+                <p>Nuestra metodología combina frameworks reconocidos como NIST, ISO 27001 y OWASP con técnicas propias desarrolladas en años de experiencia real.</p>
+            </div>
+            <div class="about-image">
+                <svg width="100%" height="300" viewBox="0 0 400 300">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1e3c72;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#2a5298;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#grad1)" rx="15"/>
+                    <circle cx="200" cy="120" r="50" fill="white" opacity="0.2"/>
+                    <rect x="150" y="180" width="100" height="80" fill="white" opacity="0.2" rx="5"/>
+                    <path d="M100 250 L150 200 L200 220 L250 180 L300 200" stroke="white" stroke-width="3" fill="none" opacity="0.6"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <p>Proyectos Completados</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <p>Satisfacción del Cliente</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <p>Soporte Disponible</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="testimonios">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="testimonios-grid">
+            <div class="testimonio-card">
+                <p>SecuraTech identificó vulnerabilidades críticas en nuestra infraestructura que ningún otro proveedor había detectado. Su equipo es excepcionalmente profesional.</p>
+                <br>
+                <strong>- Carlos Mendoza, CTO en TechCorp</strong>
+            </div>
+            <div class="testimonio-card">
+                <p>La respuesta a incidentes fue impecable. Lograron contener una brecha de seguridad en tiempo récord y recuperar nuestros sistemas sin pérdida de datos.</p>
+                <br>
+                <strong>- Ana Rodríguez, CEO en DataSecure</strong>
+            </div>
+            <div class="testimonio-card">
+                <p>Excelente relación calidad-precio. El informe de pentesting fue detallado y las recomendaciones fueron claras y accionables.</p>
+                <br>
+                <strong>- Miguel Ángel Torres, Director IT en FinBank</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>Solicita una Consulta Gratuita</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" required>
+            </div>
+            <div class="form-group">
+                <label for="servicio">Servicio de Interés</label>
+                <input type="text" id="servicio" name="servicio" placeholder="Ej: Pentesting, Consultoría...">
+            </div>
+            <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="busqueda">¿Cómo nos encontraste?</label>
+                <input type="text" id="busqueda" name="busqueda" placeholder="Búsqueda en Google, recomendación...">
+            </div>
+            <button type="submit" class="submit-button">Enviar Consulta</button>
+        </form>
+        <div id="searchResults"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 SecuraTech Consultoría. Todos los derechos reservados.</p>
+        <p>Email: contacto@securatech.com | Tel: +34 900 123 456</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            var nombre = document.getElementById('nombre').value;
+            var empresa = document.getElementById('empresa').value;
+            var email = document.getElementById('email').value;
+            var busqueda = document.getElementById('busqueda').value;
+            
+            var resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = '<h3>Gracias por tu interés, ' + nombre + '!</h3>' +
+                                  '<p>Empresa: ' + empresa + '</p>' +
+                                  '<p>Email: ' + email + '</p>' +
+                                  '<p>Nos encontraste por: ' + busqueda + '</p>' +
+                                  '<p>Nos pondremos en contacto contigo en las próximas 24 horas.</p>';
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

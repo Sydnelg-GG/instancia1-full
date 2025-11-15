@@ -1,0 +1,4 @@
+FROM fauria/vsftpd
+ENV FTP_USER=ftpuser
+ENV FTP_PASS=FtpPass123
+ENV PASV_ADDRESS=127.0.0.1
